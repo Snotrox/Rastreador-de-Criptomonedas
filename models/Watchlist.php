@@ -14,6 +14,13 @@ class WatchList {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function buscarPorId(int $id) : array|false {
+        $qery = "SELECT * FROM watchlist WHERE id = ?";
+        $stmt = $this->conexion->prepare($qery);
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
     public function crear (array $datos) : int {
          $qery = "INSERT INTO watchlist (cripto_id,nombre,precio_compra,notas) VALUES (?,?,?,?)";
          $stmt = $this->conexion->prepare($qery);
@@ -41,14 +48,4 @@ class WatchList {
 
 }
 
-$objeto = new WatchList();
-/*$datos = [
-    "cripto_id" => "etherium",
-    "nombre" => "Etherium",
-    "precio_compra" => 150000,
-    "notas" => "precio un poco razonable se le puede sacar provecho"
-];*/
 
-//$objeto->crear($datos);
-    
-$objeto->eliminar(2);
